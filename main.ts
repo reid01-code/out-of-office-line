@@ -43,6 +43,12 @@ function main(): void {
     fail("line must not contain tabs");
   }
 
+  // 3b. No control characters: the line is plain text for an inbox.
+  // eslint-disable-next-line no-control-regex
+  if (/[\u0000-\u001f\u007f]/.test(LINE)) {
+    fail("line must not contain control characters");
+  }
+
   // 4. Length check: 1..119 chars so LINE + "\n" stays within the 120-char gate.
   if (LINE.length < 1 || LINE.length > MAX_LINE_LENGTH) {
     fail(`line must be 1..${MAX_LINE_LENGTH} characters, got ${LINE.length}`);
